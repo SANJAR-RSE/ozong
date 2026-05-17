@@ -339,8 +339,28 @@ function Ai() {
             </a>
           </div>
         </div>
+      </div>
+      <footer className="border-t border-[#708238]/30 mt-16 py-8 px-6">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+          <span className="text-[#708238] font-bold text-xl tracking-widest">OZONG</span>
+        </div>
+
+        {/* Links */}
+        <div className="flex gap-6 text-sm text-gray-400">
+          <Link href={"ai"} className="hover:text-[#708238] transition-colors">AI Tools</Link>
+          <Link href={"contact"} className="hover:text-[#708238] transition-colors">Contact</Link>
+        </div>
+
+        {/* Copyright */}
+        <p className="text-gray-600 text-sm">
+          © {new Date().getFullYear()} <span className="text-[#708238]">OZONG</span>. All rights reserved.
+        </p>
 
       </div>
+    </footer>
     </div>
   )
 }

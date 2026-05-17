@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from "next/image";
 import logo from "../public/logo.png"
 import Link from 'next/link';
@@ -17,14 +17,21 @@ export default function Home() {
   const [activeLighting, setActiveLighting] = useState("")
   const [activeCamera, setActiveCamera] = useState("")
 
-  const btnClass = (activeState, value) =>
+  const [savedPrompt, setSavedPrompt] = useState("")
+
+  useEffect(() => {
+  const saved = localStorage.getItem("prompt")
+  if (saved) setSavedPrompt(saved)
+}, [])
+
+  const btnClass = (activeState:string, value:string ) =>
     `border px-3 py-1 rounded-lg transition-colors duration-200 ${
       activeState === value
         ? 'bg-[#708238] border-[#708238] text-black font-bold'
         : 'border-[#708238] text-[#708238] hover:bg-[#708238]/20'
     }`
 
-  const handleTag = (setter, activeStateSetter, currentActive, value, label) => {
+  const handleTag = (setter:any, activeStateSetter:any, currentActive:any, value:any, label:any) => {
     if (currentActive === value) {
       // Agar qayta bossa — olib tashlash
       setgen(prev => prev.replace(` ${value}`, '').trim())
@@ -33,7 +40,7 @@ export default function Home() {
       if (currentActive) {
         setgen(prev => prev.replace(` ${currentActive}`, '').trim())
       }
-      setter(prev => (prev ? prev + ` ${value}` : value))
+      setter((prev:string) => (prev ? prev + ` ${value}` : value))
       activeStateSetter(value)
     }
   }
@@ -207,7 +214,7 @@ export default function Home() {
             />
             <div className='w-full h-13 rounded-2xl p-2 mt-5 border border-[#708238]'>
               <div className='text-white mt-2'>
-              {localStorage.getItem("prompt")}
+              {savedPrompt}
             </div>
             </div>
           </div>
@@ -219,7 +226,10 @@ export default function Home() {
             <h1 className='text-[#708238]'>✦ Generated Prompt</h1>
             <div className='flex gap-1'>
               <button onClick={() => { navigator.clipboard.writeText(gen) }} className="w-20 h-10 rounded-2xl border border-[#708238] text-[#708238]">COPY</button>
-              <button onClick={() => { localStorage.setItem("prompt", gen) }} className="w-20 h-10 rounded-2xl border border-[#708238] text-[#708238]">SAVE</button>
+              <button onClick={() => {
+  localStorage.setItem("prompt", gen)
+  setSavedPrompt(gen)
+}}  className="w-20 h-10 rounded-2xl border border-[#708238] text-[#708238]">SAVE</button>
             </div>
           </div>
           <h1 className='text-white'>{gen}</h1>
@@ -227,7 +237,27 @@ export default function Home() {
 
       </main>
 
-      <footer></footer>
+      <footer className="border-t border-[#708238]/30 mt-16 py-8 px-6">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+          <span className="text-[#708238] font-bold text-xl tracking-widest">OZONG</span>
+        </div>
+
+        {/* Links */}
+        <div className="flex gap-6 text-sm text-gray-400">
+          <Link href={"ai"} className="hover:text-[#708238] transition-colors">AI Tools</Link>
+          <Link href={"contact"} className="hover:text-[#708238] transition-colors">Contact</Link>
+        </div>
+
+        {/* Copyright */}
+        <p className="text-gray-600 text-sm">
+          © {new Date().getFullYear()} <span className="text-[#708238]">OZONG</span>. All rights reserved.
+        </p>
+
+      </div>
+    </footer>
     </div>
     </div>
   );
